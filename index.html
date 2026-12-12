@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6d8df5">
+  <title>School Photo Booth | โรงเรียนวัดทุ่งลุงมิตรภาพที่ 198</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">📸</div>
+    <div class="brand">
+      <strong>School Photo Booth</strong>
+      <small>โรงเรียนวัดทุ่งลุงมิตรภาพที่ 198</small>
+    </div>
+    <button class="ghost admin-open" id="adminOpen" type="button">⚙️ ผู้ดูแล</button>
+  </header>
+
+  <main class="shell">
+    <section class="welcome card" id="welcome">
+      <div class="sparkle">✨ ยิ้มให้กล้องกันนะ ✨</div>
+      <h1>เก็บภาพความทรงจำ<br><span>แสนพิเศษของเรา</span></h1>
+      <p>School Photo Booth · Wat Thung Lung Mittraphap 198 School</p>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="sun"></div><div class="camera-emoji">📷</div>
+        <div class="star s1">✦</div><div class="star s2">✧</div><div class="star s3">✦</div>
+      </div>
+      <button class="primary big" id="startBtn">เริ่มถ่ายภาพ <span>→</span></button>
+      <p class="hint">กรุณาอนุญาตให้เว็บไซต์เข้าถึงกล้องเมื่อมีข้อความแจ้งเตือน</p>
+    </section>
+
+    <section class="card booth hidden" id="booth">
+      <div class="section-heading">
+        <div><span class="eyebrow">LET'S TAKE A PHOTO</span><h2>เตรียมตัวให้พร้อม!</h2></div>
+        <button class="ghost" id="backHome">← หน้าแรก</button>
+      </div>
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="live-frame" aria-hidden="true">
+          <div class="frame-top">SCHOOL PHOTO BOOTH ✦</div>
+          <div class="frame-bottom">WAT THUNG LUNG MITTRAPHAP 198</div>
+        </div>
+        <div id="countdown" class="countdown hidden">3</div>
+        <div id="cameraMessage" class="camera-message">กำลังเตรียมกล้อง...</div>
+      </div>
+      <div class="controls">
+        <div class="control-note"><span class="dot"></span> ถ่ายภาพทั้งหมด 3 ช็อต</div>
+        <button class="primary big" id="captureBtn" disabled>📸 เริ่มถ่าย 3 ภาพ</button>
+      </div>
+      <div class="progress" id="progress"><span></span></div>
+      <p class="hint center">วางโทรศัพท์ให้นิ่ง มองกล้อง และยิ้มได้เลย!</p>
+    </section>
+
+    <section class="card result hidden" id="result">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR PHOTO IS READY</span><h2>ภาพความทรงจำของคุณ 💖</h2></div>
+      </div>
+      <div class="result-preview"><img id="resultImage" alt="ภาพถ่ายที่ใส่กรอบแล้ว"></div>
+      <div class="button-row">
+        <button class="primary" id="downloadBtn">⬇ ดาวน์โหลดภาพ</button>
+        <button class="secondary" id="qrBtn">▦ QR Code</button>
+      </div>
+      <div id="qrPanel" class="qr-panel hidden">
+        <p><strong>สแกนเพื่อเปิดหน้า Photo Booth</strong></p>
+        <div id="qrcode"></div>
+        <small>QR นี้เปิดเว็บไซต์ Photo Booth ไม่ใช่ลิงก์ดาวน์โหลดภาพ</small>
+      </div>
+      <button class="outline full" id="againBtn">ถ่ายภาพอีกครั้ง</button>
+    </section>
+
+    <section class="admin-panel hidden" id="adminPanel">
+      <div class="admin-heading">
+        <div class="admin-heading-copy"><span class="eyebrow">SCHOOL PHOTO BOOTH · ADMIN</span><h2>แผงควบคุมระบบ</h2><p>จัดการภาพถ่ายและตรวจสอบสถานะ Photo Booth ของโรงเรียน</p></div>
+        <div class="admin-heading-actions"><span class="admin-live"><i></i> ระบบพร้อมใช้งาน</span><button class="ghost" id="closeAdmin">✕ กลับหน้าหลัก</button></div>
+      </div>
+      <div id="loginBox" class="login-box admin-login-card">
+        <div class="login-icon">🔐</div><span class="eyebrow">ADMIN ACCESS</span><h3>เข้าสู่ระบบผู้ดูแล</h3>
+        <p>กรุณากรอกรหัสผ่านเพื่อจัดการคลังภาพของโรงเรียน</p>
+        <input id="adminPin" type="password" inputmode="numeric" placeholder="กรอกรหัสผ่านผู้ดูแล" maxlength="20">
+        <button class="primary full" id="loginBtn">เข้าสู่ระบบ <span>→</span></button>
+        <small>รหัสเริ่มต้น 198198 · ควรเปลี่ยนก่อนเผยแพร่ใช้งานจริง</small>
+        <p id="loginError" class="error"></p>
+      </div>
+      <div id="adminContent" class="hidden">
+        <div class="admin-welcome-row"><div><h3>ภาพรวมระบบ</h3><p>ยินดีต้อนรับสู่ระบบจัดการภาพถ่ายโรงเรียน</p></div><button class="outline admin-logout" id="logoutBtn">↪ ออกจากระบบ</button></div>
+        <div class="dashboard-stats">
+          <article class="stat-card stat-blue"><div class="stat-icon">▧</div><div><small>ภาพถ่ายในคลัง</small><strong id="photoCount">0</strong><span>ภาพที่บันทึกในอุปกรณ์นี้</span></div></article>
+          <article class="stat-card stat-purple"><div class="stat-icon">☁</div><div><small>พื้นที่จัดเก็บ</small><strong>LOCAL</strong><span>จัดเก็บในเบราว์เซอร์นี้</span></div></article>
+          <article class="stat-card stat-pink"><div class="stat-icon">📷</div><div><small>รูปแบบการถ่าย</small><strong>3 SHOTS</strong><span>ภาพต่อหนึ่ง Photo Strip</span></div></article>
+        </div>
+        <div class="admin-section-card">
+          <div class="admin-section-title"><div><span class="eyebrow">PHOTO MANAGEMENT</span><h3>จัดการคลังภาพ</h3><p>ดาวน์โหลดภาพทั้งหมดหรือเคลียร์คลังภาพในอุปกรณ์นี้</p></div><div class="admin-actions"><button class="secondary" id="exportAll">↓ ดาวน์โหลดทั้งหมด</button><button class="danger" id="clearAll">ลบคลังภาพ</button></div></div>
+          <div class="gallery-toolbar"><strong>ภาพที่บันทึกล่าสุด</strong><span id="gallerySummary">กำลังโหลดข้อมูล...</span></div>
+          <div id="gallery" class="gallery"></div>
+        </div>
+        <div class="admin-footnote">ℹ️ ข้อมูลภาพชุดนี้จัดเก็บเฉพาะในเบราว์เซอร์และอุปกรณ์ที่ใช้ถ่าย ไม่ได้สำรองขึ้นระบบ Cloud</div>
+      </div>
+    </section>
+    <footer>Made for school memories · School Photo Booth</footer>
+  </main>
+  <canvas id="workCanvas" class="hidden"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
